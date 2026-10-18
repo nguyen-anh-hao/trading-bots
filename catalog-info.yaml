@@ -1,0 +1,15 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: trading-bots
+  description: Python noise traders and a C++ market maker used for load and coverage testing.
+  annotations:
+    github.com/project-slug: nguyen-anh-hao/trading-bots
+  tags: [python, cpp, testing]
+spec:
+  type: tool
+  lifecycle: experimental
+  owner: nguyen-anh-hao
+  system: trading-exchange
+  dependsOn:
+    - component:api-gateway
