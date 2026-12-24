@@ -9,7 +9,6 @@ Quote compute_quote(double mid, double inventory, double gamma, double sigma,
     // Reservation price: mid shifted away from the current inventory to
     // incentivize mean-reversion of the position.
     double reservation = mid - inventory * gamma * sigma * sigma * time_horizon;
-    // Optimal spread (in absolute price units).
     double spread = gamma * sigma * sigma * time_horizon
                     + (2.0 / gamma) * std::log(1.0 + gamma / kappa);
     Quote q;
@@ -20,4 +19,4 @@ Quote compute_quote(double mid, double inventory, double gamma, double sigma,
     return q;
 }
 
-} // namespace mm
+}

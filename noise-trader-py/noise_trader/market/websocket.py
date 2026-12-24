@@ -1,4 +1,3 @@
-"""Reconnecting WebSocket client for the gateway's public market-data stream."""
 from __future__ import annotations
 
 import json
@@ -20,15 +19,12 @@ log = logging.getLogger(__name__)
 VALID_TYPES = {"snapshot", "ticker", "candle", "trade"}
 MessageHook = Callable[[str, int, float], None]
 
-
 @dataclass(frozen=True)
 class Subscription:
     symbols: tuple[str, ...]
     channels: tuple[str, ...]
 
-
 class MarketStream:
-    """Maintains one ``/ws`` connection and reconnects with jittered backoff."""
 
     def __init__(
         self,
@@ -92,7 +88,6 @@ class MarketStream:
             self.on_message(msg_type, len(frame), latency_ms)
 
     def _connect_once(self) -> float:
-        """Run one connection. Returns how long it stayed connected."""
         endpoint = self._endpoint()
         ws = websocket.create_connection(
             endpoint,

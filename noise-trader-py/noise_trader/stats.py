@@ -1,4 +1,3 @@
-"""Thread-safe counters used by the simulator and the Locust helpers."""
 from __future__ import annotations
 
 import threading
@@ -6,9 +5,7 @@ import time
 from collections import Counter, deque
 from typing import Deque, Dict
 
-
 class Stats:
-    """Collect HTTP latency/status, endpoint coverage and WebSocket activity."""
 
     def __init__(self) -> None:
         self._lock = threading.Lock()

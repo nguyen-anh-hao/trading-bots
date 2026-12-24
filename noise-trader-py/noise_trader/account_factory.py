@@ -1,4 +1,3 @@
-"""Create fresh accounts with a ring of permission-scoped API keys."""
 from __future__ import annotations
 
 import logging
@@ -22,14 +21,12 @@ KEY_VARIANTS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("reader", ("read_only",)),
 )
 
-
 def _json(response: Any) -> dict:
     try:
         body = response.json()
         return body if isinstance(body, dict) else {}
     except ValueError:
         return {}
-
 
 class AccountFactory:
     def __init__(self, settings: Settings, accounts: AccountsAPI) -> None:

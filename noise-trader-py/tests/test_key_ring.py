@@ -1,6 +1,4 @@
-"""Permission-aware key selection."""
 from noise_trader.key_ring import KeyCredential, KeyRing
-
 
 def make_ring() -> KeyRing:
     return KeyRing(
@@ -12,25 +10,21 @@ def make_ring() -> KeyRing:
         ]
     )
 
-
 def test_trade_pick_requires_trade_permission():
     ring = make_ring()
     for _ in range(50):
         assert ring.pick("trade").has("trade")
-
 
 def test_withdraw_pick_requires_withdraw_permission():
     ring = make_ring()
     for _ in range(50):
         assert ring.pick("withdraw").has("withdraw")
 
-
 def test_full_pick_requires_both_permissions():
     ring = make_ring()
     for _ in range(50):
         key = ring.pick("full")
         assert key.has("trade") and key.has("withdraw")
-
 
 def test_without_returns_key_missing_permission():
     ring = make_ring()

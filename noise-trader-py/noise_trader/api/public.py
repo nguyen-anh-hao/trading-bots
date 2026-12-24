@@ -1,10 +1,8 @@
-"""Public gateway endpoints used by smoke checks and coverage sweeps."""
 from __future__ import annotations
 
 import requests
 
 from ..http_client import HttpTransport
-
 
 class PublicAPI:
     def __init__(self, transport: HttpTransport) -> None:

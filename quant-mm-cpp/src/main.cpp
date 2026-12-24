@@ -40,7 +40,6 @@ int main(int argc, char** argv) {
 
             mm::Quote q = mm::compute_quote(mid, inventory, gamma, sigma, kappa, horizon);
 
-            // Cancel existing quotes before re-quoting.
             if (buy_id) {
                 client.del("/orders?id=" + std::to_string(buy_id) + "&symbol=" + symbol);
                 om.untrack(buy_id);

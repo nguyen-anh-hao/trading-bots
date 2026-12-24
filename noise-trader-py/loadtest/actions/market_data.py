@@ -1,11 +1,9 @@
-"""Market-data action helpers used by Locust tasks."""
 from __future__ import annotations
 
 import random
 
 from noise_trader.api.market_data import OHLCV_INTERVALS
 from noise_trader.sim.persona import Persona
-
 
 def run(persona: Persona) -> None:
     read = persona.credential("read")

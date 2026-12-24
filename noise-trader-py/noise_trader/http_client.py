@@ -1,10 +1,3 @@
-"""Thin HTTP transport for the api-gateway.
-
-The transport knows nothing about business endpoints. It builds exact request
-URIs, serializes JSON once, optionally signs it, applies API-key headers and
-records metrics. Using one ``requests.Session`` per persona keeps TCP/HTTP
-connection reuse high.
-"""
 from __future__ import annotations
 
 import time
@@ -20,7 +13,6 @@ from .key_ring import KeyCredential
 from .stats import Stats
 
 RequestHook = Callable[[str, str, float, int, Exception | None, int], None]
-
 
 class HttpTransport:
     def __init__(
@@ -63,13 +55,6 @@ class HttpTransport:
         endpoint: str | None = None,
         timeout: float | None = None,
     ) -> requests.Response:
-        """Execute one request and return the raw response.
-
-        ``signed`` defaults to the transport setting. Pass ``secret`` explicitly
-        to exercise the bad-signature path. Network failures become
-        :class:`GatewayError` so callers do not have to handle ``requests``
-        exceptions in every strategy.
-        """
         if credential is not None:
             api_key = credential.api_key
             secret = credential.secret

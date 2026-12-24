@@ -1,11 +1,9 @@
-"""Portfolio & PnL endpoints."""
 from __future__ import annotations
 
 import requests
 
 from ..http_client import HttpTransport
 from ..key_ring import KeyCredential
-
 
 class PortfolioAPI:
     def __init__(self, transport: HttpTransport) -> None:

@@ -1,13 +1,11 @@
-"""Spoofing: place a large non-marketable order and cancel it shortly after."""
 from __future__ import annotations
 
 import random
 import time
 from typing import TYPE_CHECKING
 
-if TYPE_CHECKING:  # pragma: no cover
+if TYPE_CHECKING:
     from ..persona import Persona
-
 
 def run(persona: "Persona", symbol: str) -> None:
     mid = persona.mid(symbol)

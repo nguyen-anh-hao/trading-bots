@@ -1,4 +1,3 @@
-"""Market Data HTTP endpoints (proxied to market-data-service)."""
 from __future__ import annotations
 
 import requests
@@ -7,7 +6,6 @@ from ..http_client import HttpTransport
 from ..key_ring import KeyCredential
 
 OHLCV_INTERVALS = ("1s", "1m", "5m", "1h", "1d")
-
 
 class MarketDataAPI:
     def __init__(self, transport: HttpTransport) -> None:

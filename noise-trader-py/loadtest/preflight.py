@@ -1,9 +1,3 @@
-"""Fail fast with a readable message when the gateway is not reachable.
-
-Without this, every Locust user fails in ``on_start`` and prints a large
-connection traceback. This listener runs once at test start and stops the run
-with an actionable message instead.
-"""
 from __future__ import annotations
 
 import os
@@ -12,14 +6,12 @@ import requests
 from locust import events
 from locust.exception import StopTest
 
-
 def _gateway(environment) -> str:
     return (
         getattr(environment, "host", None)
         or os.environ.get("GATEWAY_URL")
         or "http://localhost:8080"
     ).rstrip("/")
-
 
 @events.test_start.add_listener
 def gateway_preflight(environment, **_kwargs) -> None:

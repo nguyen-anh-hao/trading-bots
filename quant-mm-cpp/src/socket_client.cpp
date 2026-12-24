@@ -37,7 +37,7 @@ void ensure_wsa() {
     (void)init;
 #endif
 }
-} // namespace
+}
 
 HttpClient::HttpClient(std::string host, uint16_t port, std::string api_key)
     : host_(std::move(host)), port_(port), api_key_(std::move(api_key)) {}
@@ -132,4 +132,4 @@ uint64_t extract_uint(const std::string& json, const std::string& key) {
     return std::strtoull(v.c_str(), nullptr, 10);
 }
 
-} // namespace mm
+}

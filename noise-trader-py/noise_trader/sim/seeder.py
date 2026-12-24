@@ -1,4 +1,3 @@
-"""Seed new accounts with cash, virtual stock, vouchers and initial liquidity."""
 from __future__ import annotations
 
 import logging
@@ -9,11 +8,10 @@ from ..api.market_data import MarketDataAPI
 from ..key_ring import KeyCredential
 from ..settings import Settings
 
-if TYPE_CHECKING:  # pragma: no cover - avoids a runtime import cycle
+if TYPE_CHECKING:
     from ..sim.persona import Persona
 
 log = logging.getLogger(__name__)
-
 
 class Seeder:
     def __init__(self, settings: Settings) -> None:
@@ -29,19 +27,16 @@ class Seeder:
         for symbol in self.settings.symbols:
             self._deposit(api.accounts, full, f"STOCK:{symbol}", self.settings.seed_stock)
 
-        # Valid and fee-only vouchers exercise the promotion service; the
-        # invalid code exercises the rejection path.
         for code in ("WELCOME50", "FEE50", "INVALID-NOISE-CODE"):
             try:
                 api.incentives.redeem_voucher(ring.pick("read"), code)
-            except Exception as exc:  # pragma: no cover - network safety
+            except Exception as exc:
                 log.warning("voucher %s failed: %s", code, exc)
 
-        # Verify the account can actually be read before trading.
         try:
             api.accounts.balances(full)
             api.portfolio.buying_power(full)
-        except Exception as exc:  # pragma: no cover - network safety
+        except Exception as exc:
             log.warning("post-seed balance read failed: %s", exc)
 
         self._seed_quotes(persona, trade)
@@ -49,7 +44,7 @@ class Seeder:
     def _deposit(self, accounts_api, credential: KeyCredential, asset: str, amount: str) -> None:
         try:
             response = accounts_api.deposit(credential, asset, amount)
-        except Exception as exc:  # pragma: no cover - network safety
+        except Exception as exc:
             log.warning("deposit %s %s failed: %s", asset, amount, exc)
             return
         if response.status_code != 200:

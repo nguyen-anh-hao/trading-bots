@@ -1,10 +1,8 @@
-"""Account/API-key model and permission-aware key selection."""
 from __future__ import annotations
 
 import random
 from dataclasses import dataclass, field
 from typing import Iterable
-
 
 @dataclass(frozen=True)
 class KeyCredential:
@@ -16,7 +14,6 @@ class KeyCredential:
     def has(self, permission: str) -> bool:
         return permission in self.permissions
 
-
 @dataclass
 class Account:
     account_id: int
@@ -24,9 +21,7 @@ class Account:
     primary: KeyCredential
     keys: dict[str, KeyCredential] = field(default_factory=dict)
 
-
 class KeyRing:
-    """Keeps several API keys for one account and picks by permission."""
 
     def __init__(self, keys: Iterable[KeyCredential] | None = None) -> None:
         self._keys: list[KeyCredential] = list(keys or [])
@@ -51,13 +46,8 @@ class KeyRing:
         return random.choice(candidates) if candidates else None
 
     def pick(self, required: str = "read") -> KeyCredential:
-        """Pick a key that satisfies ``required``.
-
-        ``read`` accepts any authenticated key; ``trade``/``withdraw`` filter
-        by permission. If a filter unexpectedly has no candidates the full key
-        set is used so the bot still makes progress (and the gateway's 403 is
-        visible in the stats).
-        """
+        """Pick a key satisfying ``required``: ``read`` takes any authenticated key, ``trade``/
+        ``withdraw`` filter by permission; an empty filter falls back to the full key set."""
         if not self._keys:
             raise RuntimeError("empty key ring")
         if required in {"", "read", "read_only"}:

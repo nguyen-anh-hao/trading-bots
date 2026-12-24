@@ -5,7 +5,6 @@
 
 namespace mm {
 
-// Tracks the market-maker's currently open orders.
 class OrderManager {
 public:
     void track(uint64_t id) { open_.insert(id); }
@@ -17,4 +16,4 @@ private:
     std::unordered_set<uint64_t> open_;
 };
 
-} // namespace mm
+}

@@ -1,4 +1,3 @@
-"""A single trading persona: state, order helpers and the simulation loop."""
 from __future__ import annotations
 
 import logging
@@ -21,7 +20,6 @@ from .strategies import registry
 from .sweeper import Sweeper
 
 log = logging.getLogger(__name__)
-
 
 class Persona:
     def __init__(
@@ -58,7 +56,6 @@ class Persona:
         )
         self.orders_placed = 0
 
-    # ------------------------------------------------------------------ state
     def credential(self, required: str = "read") -> KeyCredential:
         return self.keyring.pick(required)
 
@@ -76,7 +73,6 @@ class Persona:
     def recent(self, symbol: str, count: int = 3) -> list[float]:
         return self.price_cache.recent(symbol, count)
 
-    # ----------------------------------------------------------------- orders
     @staticmethod
     def _parse_order(response: Any) -> tuple[int | None, str, dict]:
         if response is None or response.status_code != 200:
@@ -247,7 +243,6 @@ class Persona:
                 finally:
                     self.spoofs.pop((spoof_symbol, order_id), None)
 
-    # --------------------------------------------------------------- lifecycle
     def seed(self) -> None:
         if self.seeder is None:
             return
@@ -287,7 +282,6 @@ class Persona:
         except Exception:
             pass
 
-    # -------------------------------------------------------------------- loop
     def run(self, stop_event: threading.Event) -> None:
         while not stop_event.is_set():
             try:
@@ -317,4 +311,3 @@ class Persona:
                 log.debug("persona %s iteration failed: %s", self.index, exc)
 
             stop_event.wait(random.expovariate(self.settings.trade_rate))
-

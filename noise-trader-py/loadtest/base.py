@@ -1,10 +1,5 @@
-"""Shared Locust user base: account/key provisioning and custom metrics.
-
-Locust's automatic HTTP instrumentation is bypassed on purpose: a plain
-``requests.Session`` is used and :class:`HttpTransport` fires one Locust event
-per request. That lets negative-auth probes (401/403) stay green while real
-5xx/transport errors are reported as failures.
-"""
+"""Shared Locust user base: key provisioning and custom metrics. Locust HTTP instrumentation is
+bypassed so 401/403 probes stay green while real 5xx/transport errors still count as failures."""
 from __future__ import annotations
 
 import random
@@ -19,7 +14,6 @@ from noise_trader.settings import Settings
 from noise_trader.sim.persona import Persona
 from noise_trader.sim.seeder import Seeder
 from noise_trader.stats import Stats
-
 
 class GatewayUserBase(HttpUser):
     abstract = True

@@ -1,4 +1,3 @@
-"""WebSocket Locust user: many subscriptions, reconnect and live metrics."""
 from __future__ import annotations
 
 import time
@@ -10,9 +9,7 @@ from loadtest.base import GatewayUserBase
 from noise_trader.bootstrap import subscription
 from noise_trader.market.websocket import MarketStream
 
-
 class MarketDataWsUser(GatewayUserBase):
-    """Owns one or more public ``/ws`` connections and reports per-type metrics."""
 
     abstract = False
     weight = 1

@@ -1,4 +1,3 @@
-"""Environment-driven configuration for both the simulator and Locust."""
 from __future__ import annotations
 
 import json
@@ -17,11 +16,9 @@ DEFAULT_BASE_PRICES: Mapping[str, float] = {
 }
 VALID_CHANNELS = ("ticker", "candle", "trade")
 
-
 def _env_str(key: str, default: str) -> str:
     value = os.environ.get(key)
     return value if value not in (None, "") else default
-
 
 def _env_int(key: str, default: int) -> int:
     try:
@@ -29,13 +26,11 @@ def _env_int(key: str, default: int) -> int:
     except ValueError:
         return default
 
-
 def _env_float(key: str, default: float) -> float:
     try:
         return float(_env_str(key, str(default)))
     except ValueError:
         return default
-
 
 def _env_bool(key: str, default: bool) -> bool:
     raw = os.environ.get(key)
@@ -43,13 +38,10 @@ def _env_bool(key: str, default: bool) -> bool:
         return default
     return raw.strip().lower() in {"1", "true", "yes", "on"}
 
-
 def _csv(value: str) -> tuple[str, ...]:
     return tuple(part.strip().upper() for part in value.split(",") if part.strip())
 
-
 def _base_prices(raw: str, symbols: tuple[str, ...]) -> dict[str, float]:
-    """Parse an optional JSON map, otherwise derive prices from defaults."""
     parsed: dict[str, float] = {}
     if raw.strip():
         try:
@@ -64,10 +56,8 @@ def _base_prices(raw: str, symbols: tuple[str, ...]) -> dict[str, float]:
         parsed.setdefault(sym, float(DEFAULT_BASE_PRICES.get(sym, 100.0)))
     return parsed
 
-
 @dataclass(frozen=True)
 class Settings:
-    """Immutable configuration snapshot."""
 
     gateway_url: str = "http://localhost:8080"
     ws_url: str = ""
@@ -100,12 +90,10 @@ class Settings:
 
     @property
     def gateway(self) -> str:
-        """Gateway URL without a trailing slash."""
         return self.gateway_url.rstrip("/")
 
     @property
     def websocket(self) -> str:
-        """WebSocket endpoint derived from GATEWAY_URL when not set."""
         if self.ws_url:
             return self.ws_url
         base = self.gateway

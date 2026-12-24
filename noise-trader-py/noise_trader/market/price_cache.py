@@ -1,4 +1,3 @@
-"""Local mid-price cache and rolling history used by the strategies."""
 from __future__ import annotations
 
 from collections import defaultdict, deque
@@ -7,7 +6,6 @@ from typing import Deque
 from ..api.market_data import MarketDataAPI
 from ..key_ring import KeyCredential
 from ..settings import Settings
-
 
 class PriceCache:
     def __init__(self, settings: Settings) -> None:
@@ -33,7 +31,6 @@ class PriceCache:
         credential: KeyCredential,
         symbol: str,
     ) -> float:
-        """Refresh from /ticker, falling back to the last known mid."""
         try:
             response = market_data.ticker(credential, symbol)
         except Exception:  # transport failures must not stop a persona

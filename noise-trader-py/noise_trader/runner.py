@@ -1,4 +1,3 @@
-"""Process orchestration: provision accounts, start personas and WS listeners."""
 from __future__ import annotations
 
 import logging
@@ -15,7 +14,6 @@ from .smoke import smoke_result
 from .stats import Stats
 
 log = logging.getLogger(__name__)
-
 
 def run(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
@@ -87,7 +85,6 @@ def run(argv: list[str] | None = None) -> int:
         else:
             print(stats.summary())
     return exit_code
-
 
 def main(argv: list[str] | None = None) -> None:
     sys.exit(run(argv))

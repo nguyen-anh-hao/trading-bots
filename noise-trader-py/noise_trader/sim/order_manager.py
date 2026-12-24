@@ -1,10 +1,8 @@
-"""Per-persona open-order and spoof bookkeeping."""
 from __future__ import annotations
 
 import random
 from dataclasses import dataclass
 from typing import Iterable
-
 
 @dataclass
 class OpenOrder:
@@ -13,7 +11,6 @@ class OpenOrder:
     side: str
     price: float | None = None
     client_order_id: str | None = None
-
 
 class OrderManager:
     def __init__(self) -> None:

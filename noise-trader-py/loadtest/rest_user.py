@@ -1,4 +1,3 @@
-"""REST Locust user covering every api-gateway business group."""
 from __future__ import annotations
 
 from locust import between, task
@@ -14,9 +13,7 @@ from loadtest.actions import (
 )
 from loadtest.base import GatewayUserBase
 
-
 class TradingUser(GatewayUserBase):
-    """Full REST surface: orders, treasury, market data, portfolio, incentives."""
 
     abstract = False
     weight = 3

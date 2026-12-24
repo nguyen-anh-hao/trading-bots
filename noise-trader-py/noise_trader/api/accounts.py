@@ -1,4 +1,3 @@
-"""Treasury & Account endpoints."""
 from __future__ import annotations
 
 import requests
@@ -6,13 +5,11 @@ import requests
 from ..http_client import HttpTransport
 from ..key_ring import KeyCredential
 
-
 class AccountsAPI:
     def __init__(self, transport: HttpTransport) -> None:
         self.t = transport
 
     def create_account(self, name: str, email: str) -> requests.Response:
-        """Public registration. No API key is required or used."""
         return self.t.request(
             "POST",
             "/accounts",

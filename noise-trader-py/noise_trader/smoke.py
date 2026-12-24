@@ -1,4 +1,3 @@
-"""Smoke-mode acceptance checks for REST coverage and WebSocket activity."""
 from __future__ import annotations
 
 from .settings import Settings
@@ -32,7 +31,6 @@ REQUIRED_SMOKE_ENDPOINTS = (
     "GET /metrics",
     "GET /swagger/doc.yaml",
 )
-
 
 def smoke_result(settings: Settings, stats: Stats) -> int:
     snap = stats.snapshot()

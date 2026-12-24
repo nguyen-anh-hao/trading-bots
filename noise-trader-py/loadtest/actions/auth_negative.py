@@ -1,11 +1,9 @@
-"""Negative authentication/permission probes (expected 401/403 responses)."""
 from __future__ import annotations
 
 import random
 import uuid
 
 from noise_trader.sim.persona import Persona
-
 
 def run(persona: Persona) -> None:
     read = (
@@ -18,7 +16,6 @@ def run(persona: Persona) -> None:
     symbol = random.choice(persona.settings.symbols)
     mid = persona.mid(symbol)
 
-    # Authenticated but missing trade permission.
     persona.api.orders.place(
         read,
         symbol=symbol,
@@ -29,11 +26,9 @@ def run(persona: Persona) -> None:
     )
     persona.api.accounts.deposit(read, "CASH", "1")
 
-    # Authenticated but missing withdraw permission.
     if trader is not None:
         persona.api.accounts.withdraw(trader, "CASH", "1")
 
-    # Unknown key -> 401.
     persona.transport.request(
         "GET",
         "/balances",
@@ -41,7 +36,6 @@ def run(persona: Persona) -> None:
         signed=False,
         endpoint="NEG /balances unknown-key",
     )
-    # Known key, wrong signature -> 401 bad_signature.
     persona.transport.request(
         "GET",
         "/balances",

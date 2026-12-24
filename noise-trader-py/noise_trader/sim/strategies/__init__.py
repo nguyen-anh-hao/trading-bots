@@ -1,1 +1,1 @@
-"""Trading strategy plugins."""
+

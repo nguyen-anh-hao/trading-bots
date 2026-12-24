@@ -1,4 +1,3 @@
-"""Make the local package importable regardless of pytest invocation directory."""
 import os
 import sys
 

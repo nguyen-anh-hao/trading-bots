@@ -1,4 +1,3 @@
-"""Order-lifecycle coverage: place, modify, cancel, replay, bulk cancel, reads."""
 from __future__ import annotations
 
 import logging
@@ -6,11 +5,10 @@ import random
 import uuid
 from typing import Any, Callable, TYPE_CHECKING
 
-if TYPE_CHECKING:  # pragma: no cover
+if TYPE_CHECKING:
     from .persona import Persona
 
 log = logging.getLogger(__name__)
-
 
 class LifecycleSweeper:
     @staticmethod
@@ -28,7 +26,6 @@ class LifecycleSweeper:
         trade = ring.pick("trade")
         mid = persona.mid(symbol)
 
-        # Place -> modify.
         order_id = persona.place_limit(
             symbol, "BUY", random.randint(1, 10), mid * 0.93, credential=trade
         )
@@ -41,14 +38,12 @@ class LifecycleSweeper:
                 new_price=mid * 0.92,
             )
 
-        # Place -> cancel (DELETE /orders).
         cancel_id = persona.place_limit(
             symbol, "SELL", random.randint(1, 10), mid * 1.07, credential=trade
         )
         if cancel_id:
             self._safe("cancel", persona.cancel, symbol, cancel_id)
 
-        # Idempotent replay: the same client_order_id must resolve to one order.
         client_order_id = f"sweep-{uuid.uuid4().hex[:16]}"
         replay_id = persona.place_limit(
             symbol,
@@ -71,7 +66,6 @@ class LifecycleSweeper:
             )
             self._safe("cancel-replay", persona.cancel, symbol, replay_id)
 
-        # Market order (IOC) and bulk-cancel coverage.
         self._safe(
             "market-order",
             persona.place_market,
@@ -82,7 +76,6 @@ class LifecycleSweeper:
         )
         self._safe("bulk-cancel", persona.bulk_cancel, symbol)
 
-        # Order read models and executed trades.
         self._safe("open-orders", api.orders.open_orders, read, symbol)
         self._safe("history", api.orders.history, read, symbol=symbol)
         self._safe("trades", api.orders.trades, read, symbol=symbol)

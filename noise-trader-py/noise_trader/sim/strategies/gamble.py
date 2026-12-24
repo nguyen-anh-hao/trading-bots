@@ -1,12 +1,10 @@
-"""Random retail flow: mix of aggressive market orders and far limits."""
 from __future__ import annotations
 
 import random
 from typing import TYPE_CHECKING
 
-if TYPE_CHECKING:  # pragma: no cover
+if TYPE_CHECKING:
     from ..persona import Persona
-
 
 def run(persona: "Persona", symbol: str) -> None:
     side = random.choice(("BUY", "SELL"))

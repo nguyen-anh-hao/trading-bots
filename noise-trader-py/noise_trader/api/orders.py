@@ -1,4 +1,3 @@
-"""Order Execution & Lifecycle endpoints (proxied to order-service)."""
 from __future__ import annotations
 
 from typing import Any
@@ -7,7 +6,6 @@ import requests
 
 from ..http_client import HttpTransport
 from ..key_ring import KeyCredential
-
 
 class OrdersAPI:
     def __init__(self, transport: HttpTransport) -> None:

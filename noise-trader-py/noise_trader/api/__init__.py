@@ -1,4 +1,3 @@
-"""API-gateway endpoint wrappers grouped by business area."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -10,7 +9,6 @@ from .market_data import MarketDataAPI
 from .orders import OrdersAPI
 from .portfolio import PortfolioAPI
 from .public import PublicAPI
-
 
 @dataclass
 class ApiBundle:

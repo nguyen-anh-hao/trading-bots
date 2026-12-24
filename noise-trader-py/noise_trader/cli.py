@@ -1,11 +1,9 @@
-"""Command-line arguments and Settings overrides."""
 from __future__ import annotations
 
 import argparse
 from dataclasses import replace
 
 from .settings import Settings
-
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
@@ -26,7 +24,6 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--account-rotate", type=float, help="Seconds before rotating to a new account; 0 disables")
     parser.add_argument("--log-level", help="DEBUG, INFO, WARNING, ERROR")
     return parser
-
 
 def build_settings(args: argparse.Namespace) -> Settings:
     overrides: dict = {}

@@ -1,4 +1,3 @@
-"""Bootstrap the gateway, provision accounts and start WebSocket listeners."""
 from __future__ import annotations
 
 import logging
@@ -18,7 +17,6 @@ from .stats import Stats
 
 log = logging.getLogger(__name__)
 
-
 def wait_for_health(api: ApiBundle, timeout: float = 30.0) -> bool:
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
@@ -31,7 +29,6 @@ def wait_for_health(api: ApiBundle, timeout: float = 30.0) -> bool:
         time.sleep(1.0)
     return False
 
-
 def subscription(settings: Settings, connection_index: int) -> Subscription:
     symbols = list(settings.symbols)
     channels = list(settings.channels)
@@ -43,7 +40,6 @@ def subscription(settings: Settings, connection_index: int) -> Subscription:
     chosen = random.sample(symbols, max(1, min(3, len(symbols))))
     subset = random.choice((("trade",), ("candle",), ("trade", "candle")))
     return Subscription(tuple(chosen), subset)
-
 
 def start_ws(
     persona: Persona,
@@ -72,7 +68,6 @@ def start_ws(
         thread.start()
         streams.append(stream)
         threads.append(thread)
-
 
 def provision(
     settings: Settings, stats: Stats
@@ -117,8 +112,6 @@ def provision(
         personas.append(persona)
         log.info("persona %s ready with account %s", index, account.account_id)
 
-    # Warm up cross-account matching so WS trade/candle frames have a chance to
-    # appear even in a short smoke run.
     if len(personas) >= 2:
         for persona in personas[:2]:
             symbol = settings.symbols[0]

@@ -1,12 +1,10 @@
-"""Order-lifecycle churn: modify, cancel and bulk-cancel paths."""
 from __future__ import annotations
 
 import random
 from typing import TYPE_CHECKING
 
-if TYPE_CHECKING:  # pragma: no cover
+if TYPE_CHECKING:
     from ..persona import Persona
-
 
 def run(persona: "Persona", symbol: str) -> None:
     mid = persona.mid(symbol)

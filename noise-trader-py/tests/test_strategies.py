@@ -1,8 +1,6 @@
-"""Pure strategy/price-cache tests (no network)."""
 from noise_trader.market.price_cache import PriceCache
 from noise_trader.settings import Settings
 from noise_trader.sim.strategies import registry
-
 
 def test_registry_exposes_weighted_strategies():
     assert len(registry.STRATEGIES) >= 8
@@ -21,7 +19,6 @@ def test_registry_exposes_weighted_strategies():
         assert callable(fn)
     for _ in range(20):
         assert callable(registry.pick())
-
 
 def test_price_cache_records_and_averages():
     settings = Settings(symbols=("AAPL",), base_prices={"AAPL": 100.0})

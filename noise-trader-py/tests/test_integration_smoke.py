@@ -1,9 +1,3 @@
-"""Optional live smoke test.
-
-Enable explicitly to avoid creating accounts in CI:
-
-    RUN_GATEWAY_INTEGRATION=1 GATEWAY_URL=http://localhost:8080 pytest -q
-"""
 from __future__ import annotations
 
 import os
@@ -20,7 +14,6 @@ pytestmark = pytest.mark.skipif(
     os.environ.get("RUN_GATEWAY_INTEGRATION") != "1",
     reason="set RUN_GATEWAY_INTEGRATION=1 to create a real account",
 )
-
 
 def test_health_and_account_provisioning():
     settings = Settings.from_env()
